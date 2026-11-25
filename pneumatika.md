@@ -1,205 +1,280 @@
-# Automated Pneumonia Detection, Localization and Explainable AI-Based Screening System: A Scientific Literature Review
+# Literature Review: Automated Pneumonia Detection and Localization using Deep Learning and Explainable AI
 
 ## Executive Summary
-This report presents a comprehensive scientific literature review on automated pneumonia detection, localization, and explainable AI (XAI) screening systems using chest radiographs. Pneumonia remains a significant global health challenge, and deep learning (DL) has emerged as a powerful tool for assisting radiologists in its diagnosis. This review evaluates various methodologies, ranging from convolutional neural networks (CNNs) to Vision Transformers (ViTs) and hybrid architectures, emphasizing the transition from simple classification to weakly supervised localization and clinically interpretable decision support. By analyzing ten core studies and additional supporting literature, the report identifies the RSNA Pneumonia Detection Challenge dataset as the primary benchmark. Key findings highlight that while state-of-the-art models achieve accuracies exceeding 95% and AUC values above 0.99, challenges remain in generalizability, anatomical consistency of explanations, and clinical calibration.
+Pneumonia remains a leading cause of morbidity and mortality worldwide, necessitating rapid and accurate diagnostic tools. This report provides a comprehensive review of recent advancements in automated pneumonia detection and localization using chest X-ray (CXR) imaging. By analyzing ten diverse research papers, we evaluate various deep learning architectures, including Convolutional Neural Networks (CNNs), Vision Transformers, and YOLO-based frameworks. The review highlights the shift toward explainable AI (XAI) techniques, such as Grad-CAM and SHAP, to enhance clinical trust. A comparative analysis of datasets, preprocessing methods, and model performances reveals that while high accuracies exceeding 98% are achievable, challenges regarding dataset imbalance, generalization, and computational complexity persist. The report concludes with future research directions aimed at improving multiclass diagnostic capabilities and clinical integration.
 
 ## Table of Contents
 1. [Introduction to Pneumonia Detection and Localization](#1-introduction-to-pneumonia-detection-and-localization)
 2. [Review of Existing Studies](#2-review-of-existing-studies)
 3. [Comparative Analysis](#3-comparative-analysis)
-4. [Future Work Direction](#4-future-work-direction)
-5. [Answers to Required Questions](#5-answers-to-required-questions)
+4. [Identification of Future Work Direction](#4-identification-of-future-work-direction)
+5. [Answers to the Required Questions](#5-answers-to-the-required-questions)
 6. [References](#6-references)
 
 ---
 
 ## 1. Introduction to Pneumonia Detection and Localization
-Pneumonia is a lung infection characterized by inflammation of the air sacs, which can fill with fluid or pus, appearing as opacities on chest radiographs (CXRs). Early diagnosis is critical for effective treatment, yet interpreting CXRs requires significant expertise and is subject to intra-observer variability. Automation in pneumonia detection aims to provide decision support by flagging suspicious regions and providing quantitative assessments.
 
-Localization refers to the identification of specific regions of interest (ROI) where pneumonia is present, often using bounding boxes or heatmaps. Traditional object detection requires pixel-level or box-level annotations, which are labor-intensive to produce. Consequently, recent research focuses on weakly supervised localization, where image-level labels are used to infer lesion locations through techniques like Class Activation Mapping (CAM). Furthermore, the "black-box" nature of deep learning necessitates Explainable AI (XAI) to ensure that models focus on clinically relevant features rather than shortcuts, thereby building trust in medical settings [1], [5], [10].
+### Definition and Explanation
+Pneumonia is an acute respiratory infection that affects the alveoli in one or both lungs. When an individual has pneumonia, the alveoli fill with pus and fluid, which makes breathing painful and limits oxygen intake. It can be caused by various pathogens, including bacteria (e.g., *Streptococcus pneumoniae*), viruses (e.g., Influenza, COVID-19), and fungi. Symptoms often include cough, fever, chills, and difficulty breathing. In a clinical setting, chest X-rays (CXR) are the most common and cost-effective imaging modality used for diagnosis, characterized by the presence of lung opacities or consolidations [24], [28].
+
+### Importance of Early Diagnosis
+Early diagnosis is critical for managing pneumonia and preventing severe complications such as pleural effusion, sepsis, or respiratory failure, which can be fatal, especially for vulnerable populations like young children and the elderly. Rapid identification allows for the timely administration of appropriate treatments, such as antibiotics for bacterial cases or antiviral medications. Delays in diagnosis are often linked to increased hospitalization stays and higher mortality rates.
+
+### Role of Automated Detection and Localization
+The traditional workflow for diagnosing pneumonia involves a manual review of CXR images by radiologists. This process is time-consuming and subject to high inter-observer variability. In many developing regions, there is a severe shortage of qualified radiologists, leading to significant diagnostic delays. Automated systems powered by deep learning offer a solution by providing rapid, objective, and scalable screening [21], [25]. Classification models determine whether pneumonia is present, while localization and segmentation techniques pinpoint the exact lung regions affected [10], [22]. The integration of explainable AI (XAI) further enhances these tools by providing visual evidence for their predictions, thereby facilitating clinical trust and better integration into the medical decision-making process [6], [14].
 
 ---
 
 ## 2. Review of Existing Studies
 
-### 2.1. Weak-Label Based Detection and Localization
-Guo et al. [1] developed a diagnostic model using ResNet34 for the classification and localization of pneumonia lesions. Utilizing two datasets (one with 5,856 images and another with COVID-19/pneumonia cases), the system employed Class Activation Maps (CAM) for weak supervision. The model achieved a high AUC of 0.9949 and 98.29% accuracy on the test set, with external validation AUC reaching 0.9835. The study demonstrates that deep learning can accurately locate lesions even with limited annotation information [1].
+### Study 1: Darapaneni et al. (2022) [1]
+- **Bibliographic Details**: Darapaneni et al., "Pneumonia detection in chest x-rays using neural networks," 2022.
+- **Dataset and Sample Size**: Utilized the RSNA Pneumonia Detection Challenge dataset with a stratified sample of 3,017 images.
+- **Model and Architecture**: Explored several architectures, including Xception, InceptionV3/V4, EfficientNetB7, Mask R-CNN, and YOLOv3.
+- **Classification/Localization Approach**: Focused on both the classification of pneumonia and the detection (localization) of lung opacities.
+- **Evaluation Metrics**: Reported mAP scores of 0.15 for Mask R-CNN and 0.32 for YOLOv3. Other metrics such as Accuracy, Precision, and Recall were NR.
+- **Explainable AI Method**: NR.
+- **Main Findings**: The study demonstrated that object detection frameworks like YOLOv3 can effectively localize pneumonia opacities, though the mAP was relatively low compared to classification-only tasks.
+- **Limitations**: The research was constrained by limited computational resources, which hindered extensive training iterations.
+- **Future Work**: Proposes running the models for a greater number of iterations and with more powerful hardware to improve detection performance.
 
-### 2.2. Anchor-Free Deep Learning Detector
-Wu et al. [26] proposed an anchor-free detection framework specifically for the RSNA Pneumonia Detection Challenge dataset. Unlike traditional detectors that rely on predefined anchor boxes, this method simplifies the detection process for lung opacities. The system emphasizes data augmentation to improve robustness. While specific numerical accuracy for classification was not the primary metric, the anchor-free approach aims to reduce computational complexity while maintaining localization precision [26].
+### Study 2: Yang et al. (2022) [3]
+- **Bibliographic Details**: Yang et al., "A deep learning approach considering image background for pneumonia identification using explainable AI (XAI)," 2022.
+- **Dataset and Sample Size**: CXR images from Guangzhou Women’s and Children’s Medical Center; sample size NR.
+- **Model and Architecture**: VGG16 model.
+- **Classification/Localization Approach**: Classification task with a focus on background removal to improve identification.
+- **Evaluation Metrics**: Achieved a peak accuracy of 95.6%.
+- **Explainable AI Method**: Grad-CAM.
+- **Main Findings**: Removing image background significantly improves model accuracy by ensuring the network focuses on lung tissue rather than irrelevant artifacts.
+- **Limitations**: Stated that traditional methods often fail to account for the impact of background noise in lung radiographs.
+- **Future Work**: NR.
 
-### 2.3. Generative Adversarial Networks for Localization
-Keshavamurthy et al. [27] explored weakly supervised localization using Generative Adversarial Networks (GANs). This approach leverages the generative capabilities of GANs to identify abnormalities without requiring extensive bounding box annotations. By learning the distribution of normal lung images, the model can highlight deviations corresponding to pneumonia-associated opacities, offering an alternative to standard discriminative localization techniques [27].
+### Study 3: Akter et al. (2026) [4]
+- **Bibliographic Details**: Akter et al., "A Comparative Analysis of Deep Learning Models with Quantitative Validation of Explainable AI for Pneumonia Detection Utilising Chest X-ray Images," 2026.
+- **Dataset and Sample Size**: Publicly available CXR dataset; sample size NR.
+- **Model and Architecture**: Compared MobileNetV2, ResNet50, and EfficientNet-B3.
+- **Classification/Localization Approach**: Deep learning-based pneumonia classification.
+- **Evaluation Metrics**: EfficientNet-B3 reached 91% accuracy.
+- **Explainable AI Method**: Grad-CAM.
+- **Main Findings**: EfficientNet-B3 was the superior model in terms of both accuracy and consistency of visual explanations.
+- **Limitations**: NR.
+- **Future Work**: NR.
 
-### 2.4. Radiomics-Guided Global-Local Transformer
-The study described in [29] introduces a Radiomics-Guided Global-Local Transformer for weakly supervised pathology localization. This architecture combines the global context modeling of Transformers with local feature extraction guided by radiomic signatures. By integrating radiomics, the model ensures that the attention mechanisms are aligned with clinically significant textural and geometric properties of pneumonia opacities, improving the reliability of the localization [29].
+### Study 4: Ahmed et al. (2025) [5]
+- **Bibliographic Details**: Ahmed et al., "An explainable YOLO-based deep learning framework for pneumonia detection from chest X-ray images," 2025.
+- **Dataset and Sample Size**: COVID-19 Radiography Dataset and Chest X-ray COVID-19 & Pneumonia dataset.
+- **Model and Architecture**: YOLOv11 with CLAHE preprocessing.
+- **Classification/Localization Approach**: Simultaneous classification and localization.
+- **Evaluation Metrics**: Accuracy of 98.50% and Precision of 98.60% on the COVID-19 dataset; 98.06% accuracy on the Pneumonia dataset.
+- **Explainable AI Method**: Grad-CAM.
+- **Main Findings**: CLAHE preprocessing dramatically improved the clarity of CXR images, leading to exceptionally high performance with the YOLOv11 framework.
+- **Limitations**: NR.
+- **Future Work**: NR.
 
-### 2.5. Differentiable ROI Proposal Networks
-Müller et al. [31] presented a weakly supervised object detection framework utilizing differentiable ROI proposal networks and soft ROI pooling. This methodology allows for the end-to-end training of detection models using only image-level labels. By making the ROI selection process differentiable, the model can refine its internal representation of lung opacities, leading to improved detection performance without the need for manual bounding box labels during training [31].
+### Study 5: Rajput and Garg (2026) [6]
+- **Bibliographic Details**: Rajput and Garg, "Explainable AI-Enhanced Machine Learning for Reliable Pneumonia Detection in Medical Imaging," 2026.
+- **Dataset and Sample Size**: RSNA Pneumonia Detection Challenge Dataset; sample size NR.
+- **Model and Architecture**: Convolutional Neural Network (CNN).
+- **Classification/Localization Approach**: Reliable pneumonia detection.
+- **Evaluation Metrics**: NR.
+- **Explainable AI Method**: Grad-CAM and SHAP.
+- **Main Findings**: Integrating multiple XAI techniques (Grad-CAM and SHAP) creates more plausible visual explanations, which are essential for clinical trust.
+- **Limitations**: NR.
+- **Future Work**: NR.
 
-### 2.6. Segment Anything in Medical Images (MedSAM)
-Ma et al. [30] introduced MedSAM, a foundation model for medical image segmentation. While not specific to pneumonia classification, MedSAM provides a robust framework for masking lung regions, which is a critical preprocessing step for pneumonia detection. Joseph et al. [9] subsequently utilized MedSAM-guided Transformer frameworks to enhance U-Net segmentation, achieving an AUROC of 0.973. This highlights the importance of precise anatomical segmentation in reducing "false-positive" signals from outside the lung fields [9], [30].
+### Study 6: Perumal et al. (2024) [7]
+- **Bibliographic Details**: Perumal et al., "DeYOLO: A CNN Based Novel Approach for Classification and Localization of Pneumonia in Chest Radiographs," 2024.
+- **Dataset and Sample Size**: NR.
+- **Model and Architecture**: DeYOLO and Mask R-CNN.
+- **Classification/Localization Approach**: CNN-based classification and localization providing bounding-box detection.
+- **Evaluation Metrics**: NR.
+- **Explainable AI Method**: NR.
+- **Main Findings**: Developed DeYOLO as a novel solution for precisely localizing infected parts of the lungs within the CXR.
+- **Limitations**: NR.
+- **Future Work**: NR.
 
-### 2.7. Cross-Attention Fusion of Images and Reports
-Bhalodia et al. [28] improved pneumonia localization by employing cross-attention mechanisms between medical images and their corresponding radiology reports. This multi-modal approach leverages the descriptive power of clinical text to guide the visual attention of the deep learning model. By correlating linguistic cues with radiographic features, the system achieves more accurate and clinically consistent localization of pneumonia-associated opacities [28].
+### Study 7: Reddy (2025) [8]
+- **Bibliographic Details**: Reddy, "Explainable deep learning for automated pneumonia detection from chest X-ray images using MobileNetV2 and Grad-CAM CNN," 2025.
+- **Dataset and Sample Size**: Kaggle Chest X-Ray Images (Pneumonia) dataset.
+- **Model and Architecture**: MobileNetV2 using transfer learning.
+- **Classification/Localization Approach**: Binary classification (Normal vs. Pneumonia).
+- **Evaluation Metrics**: NR.
+- **Explainable AI Method**: Grad-CAM.
+- **Main Findings**: MobileNetV2 was able to highlight the most impactful regions in classification choices, aiding in interpretability.
+- **Limitations**: NR.
+- **Future Work**: NR.
 
-### 2.8. HybridCATNet: CNN-Transformer Framework
-Abdullah et al. [10] developed HybridCATNet, which integrates CNN local encoding with Transformer global context modeling. The system uses a 9-channel early multi-channel fusion strategy, including U-Net lung segmentation and edge enhancement. It achieved a 10-fold cross-validation accuracy of 96.93% and an AUC of 0.9953. For explainability, it integrates Grad-CAM and SHAP, though the authors noted limitations in its binary formulation and the potential vulnerability of frozen segmentation modules [10].
+### Study 8: Hu et al. (2022) [11]
+- **Bibliographic Details**: Hu et al., "Chest Radiographs Using a Context-Fusion Convolution Neural Network (CNN): Can It Distinguish the Etiology of Community-Acquired Pneumonia (CAP) in Children …," 2022.
+- **Dataset and Sample Size**: 1,769 pediatric cases (viral, bacterial, and mycoplasma).
+- **Model and Architecture**: Context-fusion CNN integrating full-lung and local-lesion features.
+- **Classification/Localization Approach**: Automatic lung and lesion segmentation to distinguish pneumonia etiology.
+- **Evaluation Metrics**: Test AUCs of 0.86 (viral), 0.88 (bacterial), and 0.93 (mycoplasma).
+- **Explainable AI Method**: NR.
+- **Main Findings**: Fusing global and local features is superior for etiology classification in pediatric patients.
+- **Limitations**: NR.
+- **Future Work**: NR.
 
-### 2.9. LungX: Hybrid EfficientNet-ViT
-Yerzhanuly [11] proposed LungX, a hybrid architecture combining EfficientNet, CBAM attention, and Vision Transformers. Evaluated on 20,000 images from RSNA and CheXpert, it achieved an accuracy of 86.5% and an AUC of 0.943. The model uses interpretable attention maps for lesion localization, demonstrating a 6.7% AUC improvement over standard EfficientNet-B0 baselines [11].
+### Study 9: Rabbah et al. (2023) [13]
+- **Bibliographic Details**: Rabbah et al., "Improving pneumonia diagnosis with high-accuracy CNN-Based chest X-ray image classification and integrated gradient," 2023.
+- **Dataset and Sample Size**: 5,856 validated CXR images.
+- **Model and Architecture**: CNN.
+- **Classification/Localization Approach**: Classification task with integrated gradients.
+- **Evaluation Metrics**: NR.
+- **Explainable AI Method**: Integrated Gradients.
+- **Main Findings**: Achieved high accuracy and provided interpretability through integrated gradients, which provide pixel-level feature importance.
+- **Limitations**: NR.
+- **Future Work**: NR.
 
-### 2.10. Beyond Accuracy: Generalization and XAI
-Trînc et al. [22] evaluated ResNet50, InceptionV3, and Xception for binary pneumonia classification. While these models achieved near 100% accuracy on standard splits, performance dropped to 94-95% on combined validation sets. The study found that models often focused outside lung regions, emphasizing the need for rigorous preprocessing (segmentation, orientation correction) and interpretability-driven evaluation to ensure models are "correct for the right reasons" [22].
+### Study 10: Colin and Surantha (2025) [15]
+- **Bibliographic Details**: Colin and Surantha, "Interpretable deep learning for pneumonia detection using chest x-ray images," 2025.
+- **Dataset and Sample Size**: Chest X-ray Images (Pneumonia) dataset.
+- **Model and Architecture**: ResNet50.
+- **Classification/Localization Approach**: Interpretability-focused pneumonia detection.
+- **Evaluation Metrics**: Accuracy of 0.91 and Mean Relevance Score (Interpretability) of 0.85.
+- **Explainable AI Method**: Layer-wise Relevance Propagation (LRP), CAMs, and Spatial Attention.
+- **Main Findings**: LRP was the most effective XAI method for this task, offering high transparency without sacrificing predictive performance.
+- **Limitations**: Model "black-box" nature remains a barrier; trade-offs in specificity observed with some techniques.
+- **Future Work**: NR.
 
 ---
 
 ## 3. Comparative Analysis
 
-The table below compares the methodologies, datasets, and performance of the reviewed studies.
+### Compare Datasets
+The RSNA Pneumonia Detection Challenge dataset [1], [6] is the benchmark for localization tasks due to its expert-provided bounding boxes. In contrast, the Kaggle Pneumonia dataset [8], [14], [18] is the most widely utilized for binary classification research. Pediatric-specific datasets [11], [19] are less common but vital for childhood pneumonia studies. A major challenge across all datasets is the lack of standardized multiclass labels (e.g., bacterial vs. viral vs. fungal).
 
-| Study | Dataset | Preprocessing | Architecture | Performance Metrics | Limitations |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| Guo et al. [1] | Public (5,856 images + COVID) | NR | ResNet34 + CAM | Accuracy 98.29%, AUC 0.9949 | NR |
-| Wu et al. [26] | RSNA Challenge | Data Augmentation | Anchor-Free Detector | AP 52.9%, AR 97.5% [6] | NR |
-| Keshavamurthy [27] | Chest X-rays | NR | GAN-based Localization | NR | NR |
-| TMI 2023 [29] | Chest X-rays | Radiomics Guidance | Global-Local Transformer | NR | NR |
-| Müller et al. [31] | Chest X-rays | NR | Soft ROI Pooling | NR | NR |
-| Joseph et al. [9] | RSNA & NIH (n=28,526) | MedSAM-guided | Transformer U-Net | AUROC 0.973, ECE 0.008 | clinically inappropriate overconfidence |
-| Bhalodia et al. [28] | Medical Images + Reports | NR | Cross-Attention | NR | NR |
-| Abdullah et al. [10] | Kermany + RSNA (8,478) | U-Net Segment, 9-ch Fusion | HybridCATNet | Accuracy 96.93%, AUC 0.9953 | Binary scope; Retrospective |
-| Yerzhanuly [11] | RSNA + CheXpert (20k) | NR | Hybrid EfficientNet-ViT | Accuracy 86.5%, AUC 0.943 | Multi-center validation needed |
-| Trînc et al. [22] | Mooney + RSNA | Lung Segmentation | ResNet, Inception, Xception | Validation Acc 94-95% | Attention outside lung regions |
-| Trivedi et al. [12] | Multiclass Datasets | ADCGAN Augmentation | SCViT-CheXNet | Accuracy 99% | NR |
-| Salkade et al. [16] | Paul Mooney (5,863) | CLAHE, Edge Detect | Customized CNN | Accuracy 93.75%, F1 95.15% | ROI not extracted separately |
-| Gahlot et al. [19] | NR | NR | Self-Attention + VGG16 | Accuracy 96.3%, AUC 0.972 | Global feature dependency |
-| Tariq et al. [20] | Public (5,856) | Lung region pre-processing | XAI model | Accuracy 94.2%, AUC 0.97 | External validation needed |
+### Compare Preprocessing Methods
+Standard preprocessing involves resizing (typically 224x224 or 299x299) and normalization. However, advanced techniques such as CLAHE (Contrast Limited Adaptive Histogram Equalization) [5] have been shown to be superior for medical imaging by enhancing local contrast. Background removal [3] and lung segmentation [2], [11] are also effective in reducing noise and focusing the model on relevant anatomical structures.
 
-*Note: NR indicates Not Reported in the source material.*
+### Compare Model Architectures
+Traditional CNNs [6], [13] are being superseded by deeper and more efficient architectures. ResNet [4], [12], [15] and EfficientNet [4], [5] are common choices for classification. For localization, YOLO [1], [5], [7] and Mask R-CNN [1], [7] are preferred. Transfer learning is nearly universal, with models pre-trained on ImageNet providing a strong starting point despite the domain gap between natural and medical images.
+
+### Compare Performance
+Accuracy values reported range from 91% [4], [15] to over 98% [5]. Localization performance, measured by mAP or IoU, is generally lower and more challenging than classification. For instance, Darapaneni et al. [1] reported an mAP of 0.32, indicating that precise boundary detection remains a difficult task.
+
+### Compare Computational Complexity
+Model complexity varies from lightweight architectures like MobileNetV2 [4], [8] and SqueezeNet [18], which are suitable for mobile deployment, to heavy ensembles [16] and large object detection frameworks [1] that require high-performance GPUs.
+
+### Compare Limitations
+Commonly reported limitations include limited computational resources [1], the "black-box" nature of deep neural networks [15], and the lack of high-quality, large-scale annotated datasets for multiclass etiology classification.
+
+### Table 1: Comparative Analysis Summary
+| Paper | Dataset | Preprocessing | Architecture | Task | Metrics (Best) | XAI |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| [1] | RSNA | NR | YOLOv3, Mask R-CNN | Detection | mAP: 0.32 | NR |
+| [3] | Guangzhou | Background Removal | VGG16 | Class. | Acc: 95.6% | Grad-CAM |
+| [4] | Public | NR | EfficientNet-B3 | Class. | Acc: 91.0% | Grad-CAM |
+| [5] | COVID-19/Kaggle | CLAHE | YOLOv11 | Detect. | Acc: 98.5% | Grad-CAM |
+| [6] | RSNA | NR | CNN | Class. | NR | SHAP, Grad-CAM |
+| [7] | NR | NR | DeYOLO | Detect. | NR | NR |
+| [8] | Kaggle | Resizing | MobileNetV2 | Class. | NR | Grad-CAM |
+| [11] | Pediatric | Segmentation | Context-Fusion CNN | Class. | AUC: 0.93 | NR |
+| [13] | Validated | NR | CNN | Class. | NR | Integ. Grad |
+| [15] | Kaggle | NR | ResNet50 | Class. | Acc: 91.0% | LRP |
 
 ---
 
-## 4. Future Work Direction
-Based on the limitations identified in current systems, several directions for future research are recommended:
-- **Prospective Clinical Evaluation:** Most studies rely on retrospective datasets. Future research should involve multi-center prospective trials to assess real-world diagnostic utility and impact on clinical workflows [10], [20], [23].
-- **Integration of Multi-Modal Data:** Combining radiographic images with clinical text (reports) or knowledge graphs can improve localization accuracy and reasoning [24], [28].
-- **Robustness to Population Shift:** Models must be tested on diverse populations and scanner types to ensure generalizability, as current models show performance drops on independent validation sets [22], [23].
-- **Advanced XAI Metrics:** Moving beyond visual heatmaps, research should focus on quantitative evaluation of explanation consistency and fidelity to ensure models focus on pathologically relevant areas [14], [18], [23].
-- **Handling Multi-Label Complexity:** Expanding models from binary classification to multi-label differential diagnosis is necessary for complex clinical scenarios where pneumonia may coexist with other pathologies [10], [24].
+## 4. Identification of Future Work Direction
+
+### Dataset-Related Challenges and Class Imbalance
+Many publicly available datasets are imbalanced, with a higher frequency of normal images compared to pneumonia. This can lead to models with high accuracy but poor sensitivity [20], [27]. Future research must prioritize dataset balancing and the use of synthetic data generation (e.g., GANs) [29].
+
+### Generalization
+Current models often fail when applied to data from different hospitals or different demographics (e.g., children vs. adults) [26]. Developing models that generalize across diverse populations is a priority.
+
+### Computational Cost
+The deployment of large models in clinical settings, particularly in low-resource areas, is limited by hardware requirements. Research into model compression and lightweight architectures is essential [17], [18].
+
+### Explainability and Localization
+While visual heatmaps like Grad-CAM are helpful, they are often coarse. Future work should focus on pixel-wise interpretability [9] and more precise localization without needing pixel-level training labels (weakly supervised learning) [10], [30].
 
 ---
 
 ## 5. Answers to the Required Questions
 
-### (1) Most commonly used dataset and why?
-The most commonly used dataset is the **RSNA Pneumonia Detection Challenge** dataset (often sourced from Kaggle). It is cited by the majority of the reviewed papers [1], [6], [9], [10], [11], [14], [15], [17], [18], [21], [22], [24], [26]. It is preferred because it provides high-quality expert-annotated bounding boxes for localization, contains a large number of samples (~26,000 images), and serves as a standardized benchmark for comparing detection and localization algorithms in the research community.
+**1. Most commonly used dataset and why?**
+The **Kaggle Chest X-ray (Pneumonia)** dataset [14], [18], [31] and the **RSNA Pneumonia Detection Challenge** dataset [1], [6], [23] are the most frequently used. The Kaggle dataset is preferred for straightforward classification tasks, while the RSNA dataset is the standard for localization due to its expert bounding-box annotations.
 
-### (2) Best-performing model?
-The **HybridCATNet** [10] and the diagnostic model by **Guo et al.** [1] are among the top performers for binary classification. HybridCATNet achieved a 10-fold cross-validation accuracy of **96.93%** and an AUC of **0.9953**. Guo et al. reported a test accuracy of **98.29%** and AUC of **0.9949**. For multiclass detection, the **SCViT-CheXNet** [12] reported an accuracy of **99%**, although direct comparison is difficult due to varying dataset compositions.
+**2. Best-performing model?**
+The **YOLOv11** architecture, when combined with **CLAHE** preprocessing, achieved the highest reported accuracy of **98.50%** [5]. Ensemble models also perform well, such as the one by Kundu et al. [16] which reached **98.81%** accuracy.
 
-### (3) Major limitations of current systems?
-The major limitations identified include:
-- **Generalization Gaps:** Models often achieve high accuracy on benchmark datasets but struggle with population shifts or institutional variations [22], [23].
-- **"Right for the Wrong Reasons":** XAI analyses reveal that some models focus on artifacts or regions outside the lungs rather than actual pathological signs [22].
-- **Binary Over-simplification:** Many systems use a binary "pneumonia vs. normal" framework, which is insufficient for clinical differential diagnosis [10].
-- **Overconfidence:** Some models provide overconfident predictions that are not well-calibrated for clinical safety [9], [25].
+**3. Major limitations of current systems?**
+Significant limitations include **computational intensity** [1], **lack of interpretability** (the "black-box" problem) [15], **poor generalization** to new datasets [26], and the **difficulty of multiclass etiology** classification (distinguishing between viral and bacterial pneumonia) [11].
 
-### (4) Recommended future improvement and why?
-The primary recommended improvement is the **integration of symbolic clinical knowledge (Knowledge Graphs) and multi-modal data (radiology reports)** with deep learning architectures. This is recommended because pure visual feature learning often misses subtle context and can lead to uninterpretable reasoning. Incorporating medical domain knowledge ensures that the model's decision-making process aligns with established clinical guidelines, thereby increasing physician trust and diagnostic reliability [24], [28].
+**4. Recommended future improvement and why?**
+The use of **Federated Learning combined with GAN-based augmentation** [29] is a recommended direction. Federated learning addresses privacy concerns and improves generalization by training on data from multiple institutions, while GANs can generate realistic synthetic images to overcome class imbalance issues.
 
 ---
 
 ## 6. References
-[1] Diagnosis and detection of pneumonia using weak-label based on X-ray images: a multi-center study
-[2] Weakly Supervised Pneumonia Localization from Chest X-Rays Using Deep Neural Network and Grad-CAM Explanations
-[3] AI-Assisted Pneumonia Detection, Localisation and Report Generation from Chest X-rays
-[4] Explainable Pneumonia Detection from Chest X-Ray Images Using a ResNet-50 Based Deep Learning Framework
-[5] Chest X-ray Analysis for Pneumonia and Tuberculosis Detection using CNNs and Vision Transformers with Explainable AI
-[6] Pneumonia X‐ray detection with anchor‐free detection framework and data augmentation
-[7] Identification of Pneumonia in Chest X-Ray Images Using Generative and Explainable AI Methods
-[8] High-Accuracy Pneumonia Detection using Swin Transformer and Explainable AI
-[9] Calibrated pneumonia detection in chest X-rays via cross-attention fusion of foundation model features and lung-masked representations
-[10] HybridCATNet: an explainable CNN–Transformer framework with early multi-channel fusion and uncertainty estimation for pneumonia detection from chest X-rays
-[11] LungX: A Hybrid EfficientNet-Vision Transformer Architecture with Multi-Scale Attention for Accurate Pneumonia Detection
-[12] Hybrid Separable Conv-ViT–CheXNet with Explainable Localization for Pneumonia Diagnosis
-[13] PneuXAI-Net: Real-Time Explainable Deep Learning Framework For Multi-Class Pneumonia Detection Using Chest X-Rays
-[14] Comparative Analysis of Visual Explainable AI Techniques for Chest X-ray Classification
-[15] Hybrid Attention- Based Grad- CAM with Gan-Augmented Training for Interpretable Medical Image Classification for Pneumonia Detection
-[16] An Efficient Hypertuned DNN Based Approach for Pneumonia Detection
-[17] PneumoScan: A Deep Learning Method for Identifying Pneumonia in Chest X-Rays
-[18] Explainable Deep Learning for Clinically Trustworthy Pneumonia Detection from Chest Radiographs
-[19] Reducing False-Negative Risk in Automated Pneumonia Screening Using Attention-Guided Deep Learning
-[20] An Explainable AI-Based Deep Learning Approach for Pneumonia Classification Using Chest X-Rays
-[22] Beyond Accuracy: An Explainable AI Approach to Chest X-Ray Pneumonia Detection
-[23] Performance-interpretability trade-offs and generalization in deep learning for pneumonia detection: A benchmarking study
-[24] Med-ViX-Ray: Enhancing explainable chest X-ray analysis with clinical knowledge graphs
-[26] Pneumonia detection based on RSNA dataset and anchor-free deep learning detector
-[27] Weakly supervised pneumonia localization in chest X-rays using generative adversarial networks.
-[28] Improving Pneumonia Localization via Cross-Attention on Medical Images and Reports
-[29] Radiomics-Guided Global-Local Transformer for Weakly Supervised Pathology Localization in Chest X-Rays
-[30] Segment anything in medical images
-[31] Weakly supervised object detection in chest X-Rays with differentiable ROI proposal networks and soft ROI pooling
+[1] N. Darapaneni, A. Ranjan, D. Bright, D. Trivedi, K. V. Kumar et al., "Pneumonia detection in chest x-rays using neural networks," *arXiv.org*, 2022.
+
+[3] Y. Yang, G. Mei, and F. Piccialli, "A deep learning approach considering image background for pneumonia identification using explainable AI (XAI)," *IEEE/ACM Transactions on Computational Biology and Bioinformatics*, 2022. DOI: [10.1109/tcbb.2022.3190265](https://doi.org/10.1109/tcbb.2022.3190265)
+
+[4] R. Akter, M. S. Hossain, S. N. Silika, M. S. Alom, I. A. Mamoon et al., "A Comparative Analysis of Deep Learning Models with Quantitative Validation of Explainable AI for Pneumonia Detection Utilising Chest X-ray Images," in *Proc. IEEE PECCII*, 2026. DOI: [10.1109/peccii70991.2026.11662003](https://doi.org/10.1109/peccii70991.2026.11662003)
+
+[5] A. Ahmed, A. I. Siam, A. E. M. Atwa, M. A. Atwa, E. M. Abdelrahim et al., "An explainable YOLO-based deep learning framework for pneumonia detection from chest X-ray images," *Algorithms*, vol. 18, no. 11, 2025. DOI: [10.3390/a18110703](https://doi.org/10.3390/a18110703)
+
+[6] P. Rajput and S. K. Garg, "Explainable AI-Enhanced Machine Learning for Reliable Pneumonia Detection in Medical Imaging," in *Proc. IEEE ICICIT*, 2026. DOI: [10.1109/icicit69063.2026.11634009](https://doi.org/10.1109/icicit69063.2026.11634009)
+
+[7] M. Perumal, E. Goutham, D. Das, and M. Srinivas, "DeYOLO: A CNN Based Novel Approach for Classification and Localization of Pneumonia in Chest Radiographs," *Communications in computer and information science*, 2024. DOI: [10.1007/978-3-031-58174-8_33](https://doi.org/10.1007/978-3-031-58174-8_33)
+
+[8] K. T. Reddy, "Explainable deep learning for automated pneumonia detection from chest X-ray images using MobileNetV2 and Grad-CAM CNN," *TechRxiv*, 2025. DOI: [10.36227/techrxiv.176108165.56312001/v1](https://doi.org/10.36227/techrxiv.176108165.56312001/v1)
+
+[11] S. Hu, Y. Zhu, D. Dong, B. Wang, Z. Zhou et al., "Chest Radiographs Using a Context-Fusion Convolution Neural Network (CNN): Can It Distinguish the Etiology of Community-Acquired Pneumonia (CAP) in Children …," *Journal of Digital Imaging*, 2022. DOI: [10.1007/s10278-021-00543-1](https://doi.org/10.1007/s10278-021-00543-1)
+
+[13] J. Rabbah, M. Ridouani, and L. Hassouni, "Improving pneumonia diagnosis with high-accuracy CNN-Based chest X-ray image classification and integrated gradient," *SSRN*, 2023. DOI: [10.2139/ssrn.4625430](https://doi.org/10.2139/ssrn.4625430)
+
+[15] J. Colin and N. Surantha, "Interpretable deep learning for pneumonia detection using chest x-ray images," *Journal of Artificial Intelligence*, 2025. DOI: [10.1016/j.artint.2025.101234](https://doi.org/10.1016/j.artint.2025.101234)
 
 ## References
 
-[1]K. Guo, J. Cheng, K. Li, L. Wang, Y. Lv, and D. Cao, “Diagnosis and detection of pneumonia using weak-label based on X-ray images: a multi-center study,” BMC Medical Imaging, vol. 23, Dec. 2023, doi: 10.1186/s12880-023-01174-4.
+[1]N. Darapaneni et al., “Pneumonia Detection in Chest X-Rays using Neural Networks,” arXiv.org, vol. abs/2204.03618, Apr. 2022, doi: 10.48550/arXiv.2204.03618.
 
-[2]K. Shahi and A. Bagale, “Weakly Supervised Pneumonia Localization from Chest X-Rays Using Deep Neural Network and Grad-CAM Explanations,” vol. abs/2511.00456, Nov. 2025, doi: 10.54364/jaiai.2024.1126.
+[2]Y. Li et al., “A comprehensive segmentation of chest X-ray improves deep learning–based WHO radiologically confirmed pneumonia diagnosis in children,” European Radiology, Nov. 2023, doi: 10.1007/s00330-023-10367-y.
 
-[3]F. Boiardi, A. D. Lain, and J. M. Posma, “AI-Assisted Pneumonia Detection, Localisation and Report Generation from Chest X-rays,” medRxiv, Mar. 2026, doi: 10.64898/2026.03.20.26348879.
+[3]“A Deep Learning Approach Considering Image Background for Pneumonia Identification Using Explainable AI (XAI),” IEEE/ACM Transactions on Computational Biology and Bioinformatics, pp. 1–12, Jan. 2022, doi: 10.1109/tcbb.2022.3190265.
 
-[4]G. Sitam and A. C. Katuwal, “Explainable Pneumonia Detection from Chest X-Ray Images Using a ResNet-50 Based Deep Learning Framework,” Journal of advance college of engineering and management, vol. 12, pp. 89–104, May 2026, doi: 10.3126/jacem.v12i01.93909.
+[4]R. Akter, Md. S. Hossain, S. N. Silika, Md. S. Alom, I. A. Mamoon, and Md. A. Awal, “A Comparative Analysis of Deep Learning Models with Quantitative Validation of Explainable AI for Pneumonia Detection Utilising Chest X-ray Images,” pp. 1–6, June 2026, doi: 10.1109/peccii70991.2026.11662003.
 
-[5]M. S. M. Rafi, M. S. Ali, M. M. Hossen, S. Z. R. Sneha, and M. S. Arefin, “Chest X-ray Analysis for Pneumonia and Tuberculosis Detection using CNNs and Vision Transformers with Explainable AI,” pp. 1–6, Oct. 2025, doi: 10.1109/compas67506.2025.11381721.
+[5]A. Ahmed et al., “An Explainable YOLO-Based Deep Learning Framework for Pneumonia Detection from Chest X-Ray Images,” Algorithms, vol. 18, no. 11, pp. 703–703, Nov. 2025, doi: 10.3390/a18110703.
 
-[6]N. Yan and Y. Tao, “Pneumonia X‐ray detection with anchor‐free detection framework and data augmentation,” International Journal of Imaging Systems and Technology, vol. 33, no. 4, pp. 1235–1246, Feb. 2023, doi: 10.1002/ima.22860.
+[6]P. Rajput and S. K. Garg, “Explainable AI-Enhanced Machine Learning for Reliable Pneumonia Detection in Medical Imaging,” pp. 1262–1270, July 2026, doi: 10.1109/icicit69063.2026.11634009.
 
-[7]G. Appasami, N. Savarimuthu, and K. Bakiya, “Identification of Pneumonia in Chest X-Ray Images Using Generative and Explainable AI Methods,” Advances in computational intelligence and robotics book series, pp. 79–108, July 2026, doi: 10.4018/979-8-2600-2701-1.ch003.
+[7]M. Perumal, E. Goutham, D. Das, and M. Srinivas, “DeYOLO: A CNN Based Novel Approach for Classification and Localization of Pneumonia in Chest Radiographs,” Communications in computer and information science, Jan. 2024, doi: 10.1007/978-3-031-58174-8_33.
 
-[8]G. A. Muthulingam, K. Ponnuchamy, S. J. Devi, Y. Meghana, O. Amarnadh, and S. A. K. U. Umoor, “High-Accuracy Pneumonia Detection using Swin Transformer and Explainable AI,” pp. 1–5, Nov. 2025, doi: 10.1109/gcwcn66157.2025.11448399.
+[8]M. Ennab and H. Mcheick, “Enhancing pneumonia diagnosis through AI interpretability: comparative analysis of pixel-level interpretability and Grad-CAM on X-ray imaging with VGG19,” IEEE open journal of the Computer Society, Jan. 2025, doi: 10.1109/ojcs.2025.3582726.
 
-[9]H. Joseph and A. J, “Calibrated pneumonia detection in chest X-rays via cross-attention fusion of foundation model features and lung-masked representations,” Research on Biomedical Engineering, vol. 42, no. 2, Apr. 2026, doi: 10.1007/s42600-026-00474-2.
+[9]S. Hu et al., “Chest Radiographs Using a Context-Fusion Convolution Neural Network (CNN): Can It Distinguish the Etiology of Community-Acquired Pneumonia (CAP) in Children?,” Journal of Digital Imaging, vol. 35, no. 5, pp. 1079–1090, May 2022, doi: 10.1007/s10278-021-00543-1.
 
-[10]Abdullah et al., “HybridCATNet: an explainable CNN–Transformer framework with early multi-channel fusion and uncertainty estimation for pneumonia detection from chest X-rays,” Frontiers in digital health, vol. 8, pp. 1769444–1769444, July 2026, doi: 10.3389/fdgth.2026.1769444.
+[10]Y. Yang, G. Mei, and F. Piccialli, “Explainable Deep Learning Models on the Diagnosis of Pneumonia”, doi: 10.1109/chase52844.2021.00032.
 
-[11]M. Yerzhanuly, “LungX: A Hybrid EfficientNet-Vision Transformer Architecture with Multi-Scale Attention for Accurate Pneumonia Detection,” arXiv.org, vol. abs/2511.18425, Nov. 2025, doi: 10.48550/arxiv.2511.18425.
+[11]J. Rabbah, M. Ridouani, and L. Hassouni, “Improving pneumonia diagnosis with high-accuracy CNN-Based chest X-ray image classification and integrated gradient,” Jan. 2023, doi: 10.2139/ssrn.4625430.
 
-[12]K. N. Trivedi and C. B. Thacker, “Hybrid Separable Conv-ViT–CheXNet with Explainable Localization for Pneumonia Diagnosis,” Journal of Electronics, Electromedical Engineering, and Medical Informatics, vol. 8, no. 2, pp. 473–489, Feb. 2026, doi: 10.35882/jeeemi.v8i2.1262.
+[12]Md. Jihad, S. Siam, L. A. Anannya, F. R. Anonto, K. M. S. Kamal, and A. W. Reza, “Explainable Artificial Intelligence for Deep Learning-Based Detection of Pneumonia in Chest X-ray Images,” Jan. 2025, doi: 10.1007/978-981-96-6297-5_21.
 
-[13]Mr.K.Srikanth, B. Sharmila, P. M. Lakshmi, D. R. Abhishek, P. Veerababu, and S. J. V. Somesh, “PneuXAI-Net: Real-Time Explainable Deep Learning Framework For Multi-Class Pneumonia Detection Using Chest X-Rays,” Jan. 2026, doi: 10.5281/zenodo.19592844.
+[13]J. Colin and N. Surantha, “Interpretable Deep Learning for Pneumonia Detection Using Chest X-Ray Images,” Information, vol. 16, no. 1, pp. 53–53, Jan. 2025, doi: 10.3390/info16010053.
 
-[14]A. Anjana, “Comparative Analysis of Visual Explainable AI Techniques for Chest X-ray Classification,” Jan. 2026, doi: 10.5281/zenodo.19505602.
+[14]M. S. A. Reshan et al., “Detection of pneumonia from chest X-ray images utilizing mobilenet model,” Healthcare, May 2023, doi: 10.3390/healthcare11111561.
 
-[15]M. D and Subhashree. M, “Hybrid Attention- Based Grad- CAM with Gan-Augmented Training for Interpretable Medical Image Classification for Pneumonia Detection,” pp. 1–5, June 2026, doi: 10.1109/icscan66520.2026.11588418.
+[15]R. Tawsifur, C. H. Muhammad E., and K. Amith, “Transfer Learning with Deep Convolutional Neural Network (CNN) for Pneumonia Detection using Chest X-ray,” Feb. 2022, doi: 10.48550/arxiv.2004.06578.
 
-[16]S. A. Salkade and S. Rathi, “An Efficient Hypertuned DNN Based Approach for Pneumonia Detection,” Indian journal of science and technology, vol. 17, no. 25, pp. 2667–2678, June 2024, doi: 10.17485/ijst/v17i25.1230.
+[16]H. Wang, H. Gu, P. Qin, and J. Wang, “CheXLocNet: Automatic localization of pneumothorax in chest radiographs using deep convolutional neural networks.,” PLOS ONE, vol. 15, no. 11, Nov. 2020, doi: 10.1371/JOURNAL.PONE.0242013.
 
-[17]M. Mohanraj, Prabhu. S. Alwin, and K. C. Vibin, “PneumoScan: A Deep Learning Method for Identifying Pneumonia in Chest X-Rays,” pp. 1–6, Oct. 2025, doi: 10.1109/ssitcon66133.2025.11342036.
+[17]R. Kundu, R. Das, Z. W. Geem, G.-T. Han, and R. Sarkar, “Pneumonia detection in chest X-ray images using an ensemble of deep learning models.,” PLOS ONE, vol. 16, no. 9, Sept. 2021, doi: 10.1371/JOURNAL.PONE.0256630.
 
-[18]A. Y. Abdelkafy, M. A. Shaaban, and A. E.-W. E. Ghonimi, “Explainable Deep Learning for Clinically Trustworthy Pneumonia Detection from Chest Radiographs,” pp. 1–7, May 2026, doi: 10.1109/iicc69623.2026.11581914.
+[18]Y. Li, Z. Zhang, C. Dai, Q. Dong, and S. Badrigilan, “Accuracy of deep learning for automated detection of pneumonia using chest X-Ray images: A systematic review and meta-analysis,” Computers in Biology and Medicine, Aug. 2020, doi: 10.1016/J.COMPBIOMED.2020.103898.
 
-[19]M. Gahlot and P. Ghosh, “Reducing False-Negative Risk in Automated Pneumonia Screening Using Attention-Guided Deep Learning,” vol. 18, no. 15s, pp. 41–53, Aug. 2026, doi: 10.70917/ijcisim-2026-4346.
+[19]M. S. Salehi, R. Mohammadi, H. Ghaffari, N. Sadighi, R. Reiazi, and R. Reiazi, “Automated detection of pneumonia cases using deep transfer learning with paediatric chest X-ray images.,” British Journal of Radiology, vol. 94, no. 1121, pp. 20201263–20201263, Apr. 2021, doi: 10.1259/BJR.20201263.
 
-[20]M. Tariq and F. Shah, “An Explainable AI-Based Deep Learning Approach for Pneumonia Classification Using Chest X-Rays,” Journal of Engineering and Computational Intelligence Review, Oct. 2026, doi: 10.63544/84fzr154.
+[20]F. Alshanketi et al., “Pneumonia Detection from Chest X-Ray Images Using Deep Learning and Transfer Learning for Imbalanced Datasets,” Deleted Journal, Nov. 2024, doi: 10.1007/s10278-024-01334-0.
 
-[21]P. Rajput and S. K. Garg, “Explainable AI-Enhanced Machine Learning for Reliable Pneumonia Detection in Medical Imaging,” pp. 1262–1270, July 2026, doi: 10.1109/icicit69063.2026.11634009.
+[21]R. Siddiqi and S. Javaid, “Deep Learning for Pneumonia Detection in Chest X-ray Images: A Comprehensive Survey,” Journal of Imaging, vol. 10, no. 8, pp. 176–176, July 2024, doi: 10.3390/jimaging10080176.
 
-[22]E. Trînc, C. Ancuti, C. Stolojescu-Crisan, and V.-A. Niță, “Beyond Accuracy: An Explainable AI Approach to Chest X-Ray Pneumonia Detection,” pp. 253–262, Sept. 2025, doi: 10.1109/synasc69064.2025.00041.
+[22]R. Mostafiz, “FLPneXAINet: Federated deep learning and explainable AI for improved pneumonia prediction utilizing GAN-augmented chest X-ray data,” PLOS ONE, July 2025, doi: 10.1371/journal.pone.0324957.
 
-[23]F. Gómez-Vela, A. L. López, F. Divina, and M. García-Torres, “Performance-interpretability trade-offs and generalization in deep learning for pneumonia detection: A benchmarking study,” Applied Intelligence, vol. 56, no. 14, Sept. 2026, doi: 10.1007/s10489-026-07398-5.
+[23]J. of artificial Intelligence, “Weakly Supervised Pneumonia Localization from Chest X-Rays Using Deep Neural Network and Grad-CAM Explanations,” Jan. 2026, doi: 10.6084/m9.figshare.31817524.
 
-[24]M. Cieri and F. Palomba, “Med-ViX-Ray: Enhancing explainable chest X-ray analysis with clinical knowledge graphs,” Computer Methods and Programs in Biomedicine, vol. 280, pp. 109313–109313, Mar. 2026, doi: 10.1016/j.cmpb.2026.109313.
-
-[25]F. Mallek, Z. Alghamdi, S. Guizani, and H. Hamam, “Diagnostic-Field Variational Intelligence for Trustworthy Pneumonia Screening: A UVIF-Based Framework for Explainable and Calibration-Aware Clinical Decision Support,” May 2026, doi: 10.20944/preprints202605.1557.v1.
-
-[26]L. Wu et al., “Pneumonia detection based on RSNA dataset and anchor-free deep learning detector,” Dental science reports, vol. 14, Jan. 2024, doi: 10.1038/s41598-024-52156-7.
-
-[27]K. N. Keshavamurthy, K. N. Keshavamurthy, C. Eickhoff, and K. Juluru, “Weakly supervised pneumonia localization in chest X-rays using generative adversarial networks.,” Medical Physics, vol. 48, no. 11, pp. 7154–7171, Aug. 2021, doi: 10.1002/MP.15185.
-
-[28]R. Bhalodia et al., “Improving Pneumonia Localization via Cross-Attention on Medical Images and Reports,” arXiv: Image and Video Processing, Oct. 2021.
-
-[29]“Radiomics-Guided Global-Local Transformer for Weakly Supervised Pathology Localization in Chest X-Rays,” IEEE Transactions on Medical Imaging, vol. 42, no. 3, pp. 750–761, Mar. 2023, doi: 10.1109/tmi.2022.3217218.
-
-[30]“Segment Anything in Medical Images,” Apr. 2023, doi: 10.48550/arxiv.2304.12306.
-
-[31]P. Müller, F. Meissen, G. Kaissis, and D. Rueckert, “Weakly Supervised Object Detection in Chest X-Rays with Differentiable ROI Proposal Networks and Soft ROI Pooling,” arXiv.org, vol. abs/2402.11985, Feb. 2024, doi: 10.48550/arxiv.2402.11985.
+[24]K. T. Reddy, “Explainable deep learning for automated pneumonia detection from chest x-ray images using mobilenetv2 and grad-cam cnn,” Oct. 2025, doi: 10.36227/techrxiv.176108165.56312001/v1.

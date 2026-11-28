@@ -116,13 +116,16 @@ Explanations should be tested against expert boxes or masks and evaluated for fa
 ### 4.4 Recommended Integrated Direction
 
 **Recommendation:** A patient-disjoint RSNA study using a lightweight U-Net for weakly supervised pneumonia segmentation from bounding boxes ,measuring stagewise channel sensitivity, comparing uniform vs. one nonuniform U-Net, and testing a box-aware loss against plain rectangle pseudo-masks.
+
 **Research question:** How can a lightweight U-Net be designed through forward stagewise channel-capacity analysis to perform weakly supervised pneumonia segmentation from RSNA bounding boxes, while keeping box coverage and outside-box leakage within tolerance of the full-width baseline at much lower computational cost?
+
 **Why we should work on this:**
     Boxes are cheap, masks are expensive: learning localization from boxes makes screening   affordable where radiologists are scarce.
     Small models are deployable: finding the minimum useful capacity enables low-resource and edge deployment.
     RSNA work stops at detection: no one asks how small a segmentation model can get before localization fails.
     Uniform shrinking may waste capacity: stagewise sensitivity tells us where channels actually matter.
     Weak labels may need different capacity: this has never been checked, so the answer is both practical and scientific.
+    
 XTinyU-Net[13] studies width sensitivity under full supervision, SimpleUNet[12] studies width with clean masks, and recent RSNA U-Net[11] work proves box-derived masks work but uses a standard architecture with no capacity study. No work connects stagewise capacity analysis with box-supervised pneumonia segmentation on RSNA , making this integration-level novelty, and valid even if the nonuniform model doesn't win, since the sensitivity map is itself the finding.
 
 ## 5. Answers to the Four Required Questions

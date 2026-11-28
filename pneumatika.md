@@ -168,4 +168,4 @@ For the proposed FYP, prioritize a patient-disjoint RSNA experiment that measure
 
 ```[1] Radiological Society of North America, “2018 RSNA Pneumonia Detection Challenge: Dataset Description.” [Online]. Available: [RSNA](https://www.rsna.org/artificial-intelligence/ai-image-challenge/rsna-pneumonia-detection-challenge-2018). [Accessed: Nov. 28, 2026].
 
-[2] Stanford Center for Artificial Intelligence in Medicine and Imaging, “CheXlocalize: Radiologist-annotated segmentation dataset.” [Online]. Available: [Stanford AIMI](https://aimi.stanford.edu/datasets/chexlocalize). Dataset DOI: [10.71718/hap9-kn94](https://doi.org/10.71718/hap9-kn94). [Accessed: Nov. 28, 2026].```
+[2] Stanford Center for Artificial Intelligence in Medicine and Imaging, “CheXlocalize: Radiologist-annotated segmentation dataset.” [Online]. Available: [Stanford AIMI](https://aimi.stanford.edu/datasets/chexlocalize). Dataset DOI: [10.71718/hap9-kn94](https://doi.org/10.71718/hap9-kn94). [Accessed: Nov. 28, 2026].

@@ -77,10 +77,7 @@ No single metric ranks all systems. The supervised RSNA detector [1] reports AP 
 ### 3.4 Computational complexity and limitations
 
 Direct deployment cost is inconsistently reported. Mahin et al. [8] compare MobileNet FLOPs, memory, and inference time; SimpleUNet [12] reports parameters, GMACs, and latency; XTinyU-Net [13] reports parameters and FLOPs. Many pneumonia-focused studies report training hardware or epochs but omit standardized inference latency and energy. Key limitations include noisy labels, imbalance, weak external testing, shortcut cues, coarse saliency, multiple/diffuse lesions, and limited reader studies. For the added papers, WeakMed relies on box quality and struggles with thin or irregular structures; SimpleUNet’s 2D binary focus and compute/parameter mismatch limit generalization; XTinyU-Net has not established transfer beyond the tested width-scaled U-Net protocol. Efficiency and explainability should therefore be evaluated together with segmentation quality and clinical utility.
-5.4 Future Research Direction and Rationale
-For this FYP, we can conduct a patient-disjoint RSNA study of weakly supervised pneumonia segmentation using a lightweight U-Net. We can first measure how sensitive each U-Net encoder and decoder stage is to channel reduction. We can then compare uniformly reduced models with one stagewise-derived nonuniform U-Net at a similar parameter or FLOP budget. Finally, we can compare a lightweight box-aware loss with ordinary rectangle-pseudo-mask supervision.
-Our direction is motivated by three limitations identified in the literature. Box-supervision studies show that bounding boxes are noisy and biased substitutes for pixel-level masks, so we should not treat the rectangles as true lesion masks during training or evaluation [2] [9]. Efficient segmentation studies motivate simplifying the U-Net and controlling feature widths instead of adding many computationally expensive modules [7]. Sensitivity-guided U-Net research motivates measuring where capacity can be removed safely before designing the final nonuniform architecture [8].
-We can report three eva
+
 ### 3.5 Mandatory comparison table
 
 | Study | Dataset / task | Model and preprocessing | Key result | Explainability / localization | Main limitation |

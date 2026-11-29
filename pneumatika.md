@@ -178,6 +178,7 @@ Our research question is: **How can we design a lightweight U-Net that preserves
 
 [15] O. Ronneberger, P. Fischer, and T. Brox, “U-Net: Convolutional networks for biomedical image segmentation,” in *Medical Image Computing and Computer-Assisted Intervention—MICCAI 2015*, Lecture Notes in Computer Science, vol. 9351, pp. 234–241, Springer, 2015, doi: [10.1007/978-3-319-24574-4_28](https://doi.org/10.1007/978-3-319-24574-4_28).
 
-`[i] Radiological Society of North America, “2018 RSNA Pneumonia Detection Challenge: Dataset Description.” [Online]. Available: [RSNA](https://www.rsna.org/artificial-intelligence/ai-image-challenge/rsna-pneumonia-detection-challenge-2018). [Accessed: Nov. 28, 2026].
+# dataset
+[i] Radiological Society of North America, “2018 RSNA Pneumonia Detection Challenge: Dataset Description.” [Online]. Available: [RSNA](https://www.rsna.org/artificial-intelligence/ai-image-challenge/rsna-pneumonia-detection-challenge-2018). [Accessed: Nov. 28, 2026].
 
-[ii] Stanford Center for Artificial Intelligence in Medicine and Imaging, “CheXlocalize: Radiologist-annotated segmentation dataset.” [Online]. Available: [Stanford AIMI](https://aimi.stanford.edu/datasets/chexlocalize). Dataset DOI: [10.71718/hap9-kn94](https://doi.org/10.71718/hap9-kn94). [Accessed: Nov. 28, 2026].`
+[ii] Stanford Center for Artificial Intelligence in Medicine and Imaging, “CheXlocalize: Radiologist-annotated segmentation dataset.” [Online]. Available: [Stanford AIMI](https://aimi.stanford.edu/datasets/chexlocalize). Dataset DOI: [10.71718/hap9-kn94](https://doi.org/10.71718/hap9-kn94). [Accessed: Nov. 28, 2026].

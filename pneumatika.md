@@ -171,10 +171,13 @@ Our research question is: **How can we design a lightweight U-Net that preserves
 
 [13] A. Kimbowa, M. Heidari, D. Liu, and I. Hacihaliloglu, “XTinyU-Net: Training-free U-Net scaling via initialization-time sensitivity,” in *Medical Image Computing and Computer Assisted Intervention—MICCAI 2026*, Lecture Notes in Computer Science, vol. 16880, pp. 666–676, Springer, 2027, doi: [10.1007/978-3-032-38069-2_63](https://doi.org/10.1007/978-3-032-38069-2_63).
 
+
+
+## supporting papers
 [14] H. Kervadec, J. Dolz, S. Wang, E. Granger, and I. Ben Ayed, “Bounding boxes for weakly supervised segmentation: Global constraints get close to full supervision,” in *Proc. 3rd Conf. Medical Imaging with Deep Learning*, Proceedings of Machine Learning Research, vol. 121, pp. 365–381, 2020. [Online]. Available: [PMLR](https://proceedings.mlr.press/v121/kervadec20a.html).
 
 [15] O. Ronneberger, P. Fischer, and T. Brox, “U-Net: Convolutional networks for biomedical image segmentation,” in *Medical Image Computing and Computer-Assisted Intervention—MICCAI 2015*, Lecture Notes in Computer Science, vol. 9351, pp. 234–241, Springer, 2015, doi: [10.1007/978-3-319-24574-4_28](https://doi.org/10.1007/978-3-319-24574-4_28).
 
-```[1] Radiological Society of North America, “2018 RSNA Pneumonia Detection Challenge: Dataset Description.” [Online]. Available: [RSNA](https://www.rsna.org/artificial-intelligence/ai-image-challenge/rsna-pneumonia-detection-challenge-2018). [Accessed: Nov. 28, 2026].
+`[i] Radiological Society of North America, “2018 RSNA Pneumonia Detection Challenge: Dataset Description.” [Online]. Available: [RSNA](https://www.rsna.org/artificial-intelligence/ai-image-challenge/rsna-pneumonia-detection-challenge-2018). [Accessed: Nov. 28, 2026].
 
-[2] Stanford Center for Artificial Intelligence in Medicine and Imaging, “CheXlocalize: Radiologist-annotated segmentation dataset.” [Online]. Available: [Stanford AIMI](https://aimi.stanford.edu/datasets/chexlocalize). Dataset DOI: [10.71718/hap9-kn94](https://doi.org/10.71718/hap9-kn94). [Accessed: Nov. 28, 2026].```
+[ii] Stanford Center for Artificial Intelligence in Medicine and Imaging, “CheXlocalize: Radiologist-annotated segmentation dataset.” [Online]. Available: [Stanford AIMI](https://aimi.stanford.edu/datasets/chexlocalize). Dataset DOI: [10.71718/hap9-kn94](https://doi.org/10.71718/hap9-kn94). [Accessed: Nov. 28, 2026].`

@@ -133,7 +133,7 @@ Explanations should be tested against expert boxes or masks and evaluated for fa
     Uniform shrinking may waste capacity: stagewise sensitivity tells us where channels actually matter.
     Weak labels may need different capacity: this has never been checked, so the answer is both practical and scientific.
     
-XTinyU-Net [13] studies width sensitivity under full supervision, SimpleUNet [12] studies width with clean masks, and the recent segmentation-derived RSNA pneumonia study [15] demonstrates a basic box-to-mask U-Net pipeline without analyzing architecture capacity. No work connects stagewise capacity analysis with box-supervised pneumonia segmentation on RSNA, making this an integration-level novelty even if the nonuniform model does not outperform the baseline, since the sensitivity map is itself a finding.
+XTinyU-Net [13] uses initialization-time sensitivity on unlabeled images to select U-Net width, then trains the selected model with labeled masks. SimpleUNet [12] reduces U-Net complexity for fully supervised segmentation. Singh [15] converts RSNA bounding boxes into rectangular masks to train a U-Net and derive image-level detection, but does not study stagewise capacity selection or compare box-aware loss with rectangle-mask supervision. In the literature reviewed through 1 December 2026, we found no study combining RSNA box supervision with stagewise channel-capacity analysis, uniform-versus-nonuniform width reduction, and that loss comparison.
 
 ## 5. Answers to the Four Required Questions
 
@@ -150,8 +150,9 @@ There is no single best model across tasks. For supervised RSNA pneumonia box de
 Major limitations include weak or noisy labels, class imbalance, insufficient external validation, possible shortcut learning, coarse or unfaithful localization, difficulty with diffuse or multiple lesions, inconsistent reporting of splits and computational cost, and too few prospective reader or clinical utility studies. The new segmentation papers add limitations around synthetic box generation for evaluation [11], binary 2D validation and the distinction between model size and latency [12], and the need for representative unlabeled inputs and final labeled training [13].
 
 ### 5.4 What future improvement is recommended, and why?
-We can conduct a patient-disjoint RSNA study using a lightweight U-Net for weakly supervised pneumonia segmentation from bounding boxes.  We can measure stage-wise channel sensitivity, compare uniform reduction with one nonuniform U-Net, and test a box-aware loss against rectangle-pseudo-mask supervision.We can evaluate pseudo-mask agreement, box-aware localization, and computational efficiency separately because RSNA lacks true pixel-level masks.  
-Our research question is: **How can we design a lightweight U-Net that preserves pneumonia localization quality while substantially reducing computational cost?**
+The recommended improvement is a patient-disjoint RSNA study of a lightweight U-Net for weakly supervised pneumonia localization from bounding boxes. The study will measure stagewise channel sensitivity, compare uniform channel reduction with sensitivity-guided nonuniform reduction, and evaluate a box-aware loss against rectangle pseudo-mask supervision. Localization quality, pseudo-mask agreement, and computational efficiency will be evaluated separately because the RSNA dataset provides bounding boxes rather than true pixel-level pneumonia masks.
+This direction is relevant because it addresses two important limitations in existing systems: unreliable or imprecise localization from weak annotations and the high computational cost of deep-learning models. It also provides a practical approach for developing smaller models suitable for low-resource deployment.
+Proposed research question: **How can a lightweight U-Net preserve box-consistent pneumonia localization while substantially reducing computational cost on the RSNA chest-X-ray dataset?**
 
 ## 6. References
 
